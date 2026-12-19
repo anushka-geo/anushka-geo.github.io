@@ -14,8 +14,11 @@
   --text: #f4f8f7;
   --muted: #b8c8ca;
 }
+
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -23,7 +26,9 @@ body {
   font-family: Arial, sans-serif;
   line-height: 1.7;
 }
+
 a { color: inherit; text-decoration: none; }
+
 nav {
   position: sticky;
   top: 0;
@@ -36,25 +41,63 @@ nav {
   background: rgba(11,18,24,.95);
   border-bottom: 1px solid #29404a;
 }
-.logo { color: var(--accent); font-weight: bold; letter-spacing: 3px; }
-.links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+.logo {
+  color: var(--accent);
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
 .links a:hover { color: var(--accent); }
+
 .hero {
   min-height: 82vh;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 30px;
   padding: 90px 9%;
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 75% 40%, #164d48, transparent 45%);
 }
-.hero-content { position: relative; z-index: 1; max-width: 800px; }
-.eyebrow { color: var(--accent); letter-spacing: 3px; text-transform: uppercase; }
-h1 { font-size: clamp(60px, 11vw, 140px); margin: 0; letter-spacing: -5px; }
-h2 { font-size: clamp(30px, 5vw, 48px); margin-bottom: 20px; }
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(60px, 9vw, 120px);
+  margin: 0;
+  letter-spacing: -5px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 20px;
+}
+
 h3 { color: var(--accent); }
+
 .subtitle { font-size: clamp(20px, 3vw, 30px); }
+
 p { color: var(--muted); }
+
 .btn {
   display: inline-block;
   margin: 15px 12px 0 0;
@@ -64,15 +107,77 @@ p { color: var(--muted); }
   color: var(--accent);
   transition: .3s;
 }
-.btn:hover { background: var(--accent); color: var(--bg); transform: translateY(-3px); }
-section { padding: 85px 9%; scroll-margin-top: 80px; }
-.section-label { color: var(--accent); letter-spacing: 2px; }
+
+.btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+/* ANIMATED EARTH */
+
+.earth-container {
+  position: relative;
+  width: min(35vw, 390px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  margin-left: auto;
+  z-index: 1;
+  perspective: 800px;
+}
+
+.earth {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 30%,
+      rgba(116, 235, 221, .55),
+      transparent 35%),
+    repeating-linear-gradient(
+      105deg,
+      transparent 0 38px,
+      rgba(39, 216, 177, .16) 39px 40px
+    ),
+    radial-gradient(circle at 35% 35%,
+      #167f88,
+      #073b55 55%,
+      #020e1b 85%);
+  box-shadow:
+    inset -35px -20px 65px #020a15,
+    0 0 60px rgba(45, 212, 167, .25),
+    0 0 120px rgba(45, 212, 167, .1);
+  animation: earthFloat 7s ease-in-out infinite;
+}
+
+@keyframes earthFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+/* SECTIONS */
+
+section {
+  padding: 85px 9%;
+  scroll-margin-top: 80px;
+}
+
+.section-label {
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 22px;
   margin-top: 30px;
 }
+
 .card {
   background: var(--card);
   padding: 28px;
@@ -80,17 +185,16 @@ section { padding: 85px 9%; scroll-margin-top: 80px; }
   border-radius: 12px;
   transition: transform .3s, border-color .3s;
 }
-.card:hover { transform: translateY(-7px); border-color: var(--accent); }
-.card p { margin-bottom: 0; }
-.tag {
-  display: inline-block;
-  padding: 6px 12px;
-  margin: 5px;
-  border: 1px solid #36565a;
-  border-radius: 20px;
-  font-size: 14px;
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
 }
+
+.card p { margin-bottom: 0; }
+
 #projects { background: #101c24; }
+
 .project-placeholder {
   min-height: 150px;
   display: grid;
@@ -100,9 +204,28 @@ section { padding: 85px 9%; scroll-margin-top: 80px; }
   color: var(--muted);
   margin-bottom: 20px;
 }
-footer { padding: 30px 9%; border-top: 1px solid #29404a; color: var(--muted); }
-.reveal { opacity: 0; transform: translateY(25px); transition: .7s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+
+footer {
+  padding: 30px 9%;
+  border-top: 1px solid #29404a;
+  color: var(--muted);
+}
+
+/* SCROLL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* MOUSE GLOW */
+
 .glow {
   position: absolute;
   width: 320px;
@@ -112,145 +235,23 @@ footer { padding: 30px 9%; border-top: 1px solid #29404a; color: var(--muted); }
   pointer-events: none;
   transform: translate(-50%, -50%);
 }
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .earth-container {
+    width: min(65vw, 300px);
+    margin: auto;
+  }
+}
+
 @media(max-width: 650px) {
   nav { flex-direction: column; }
   .links { justify-content: center; font-size: 13px; }
   h1 { letter-spacing: -2px; }
-  section { padding: 65px 7%; }
-}
-@media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
-  *, *::before, *::after { transition: none !important; }
-}
-</style>
-</head>
-
-<body>
-
-<nav>
-  <a class="logo" href="#home">ANUSHKA</a>
-  <div class="links">
-    <a href="#about">About</a>
-    <a href="#skills">Expertise</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<header class="hero" id="home">
-  <div class="glow" id="glow"></div>
-  <div class="hero-content">
-    <div class="eyebrow">Geoinformatics & Spatial Analysis</div>
-    <h1>ANUSHKA</h1>
-    <div class="subtitle">Exploring Earth Through Data.</div>
-    <p>GIS • Remote Sensing • LiDAR • Drone Mapping</p>
-    <a class="btn" href="#projects">Explore My Work ↗</a>
-    <a class="btn" href="#contact">Get in Touch</a>
-  </div>
-</header>
-
-<main>
-<section id="about" class="reveal">
-  <div class="section-label">01 / ABOUT</div>
-  <h2>Understanding the world through spatial intelligence.</h2>
-  <p>
-    I'm Anushka, a Geoinformatics graduate interested in
-    geographic information systems, remote sensing, spatial
-    analysis and emerging geospatial technologies.
-  </p>
-  <p>
-    I enjoy exploring how geographic data can help us
-    understand environmental and urban challenges.
-  </p>
-</section>
-
-<section id="skills" class="reveal">
-  <div class="section-label">02 / EXPERTISE</div>
-  <h2>Technical Focus</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>GIS & Spatial Analysis</h3>
-      <p>ArcGIS Pro, QGIS, spatial modelling and cartography.</p>
-    </div>
-    <div class="card">
-      <h3>Remote Sensing</h3>
-      <p>Satellite imagery, image interpretation and Google Earth Engine.</p>
-    </div>
-    <div class="card">
-      <h3>LiDAR & 3D Mapping</h3>
-      <p>Point-cloud processing, terrain modelling and elevation analysis.</p>
-    </div>
-    <div class="card">
-      <h3>Drone Technology</h3>
-      <p>Photogrammetry, orthomosaics and drone-based mapping workflows.</p>
-    </div>
-  </div>
-</section>
-
-<section id="projects" class="reveal">
-  <div class="section-label">03 / SELECTED WORK</div>
-  <h2>Projects</h2>
-  <p>My geospatial project portfolio is currently being developed.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="project-placeholder">GIS & Spatial Analysis</div>
-      <h3>GIS Projects</h3>
-      <p>Completed case studies will appear here.</p>
-    </div>
-    <div class="card">
-      <div class="project-placeholder">Remote Sensing</div>
-      <h3>Remote Sensing Projects</h3>
-      <p>Satellite imagery and environmental analysis projects.</p>
-    </div>
-    <div class="card">
-      <div class="project-placeholder">LiDAR & Drone</div>
-      <h3>3D Geospatial Projects</h3>
-      <p>Point-cloud and photogrammetry case studies.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="reveal">
-  <div class="section-label">04 / CONTACT</div>
-  <h2>Let's Connect.</h2>
-  <p>Interested in geospatial research, mapping and internship opportunities.</p>
-  <a class="btn" href="https://github.com/anushka-geo" target="_blank" rel="noopener noreferrer">
-    View GitHub ↗
-  </a>
-</section>
-</main>
-
-<footer>© <span id="year"></span> Anushka. Geospatial Portfolio.</footer>
-
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const sections = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  sections.forEach(section => observer.observe(section));
-} else {
-  sections.forEach(section => section.classList.add("visible"));
-}
-
-const hero = document.querySelector(".hero");
-const glow = document.getElementById("glow");
-
-hero.addEventListener("pointermove", event => {
-  const rect = hero.getBoundingClientRect();
-  glow.style.left = (event.clientX - rect.left) + "px";
-  glow.style.top = (event.clientY - rect.top) + "px";
-});
-</script>
-
-</body>
-</html>
+  section { padding
