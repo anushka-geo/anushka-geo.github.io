@@ -254,4 +254,159 @@ footer {
   nav { flex-direction: column; }
   .links { justify-content: center; font-size: 13px; }
   h1 { letter-spacing: -2px; }
-  section { padding
+    section { padding: 65px 7%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .earth { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#home">ANUSHKA</a>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#skills">Expertise</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="glow" id="glow"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">Geoinformatics & Spatial Analysis</div>
+    <h1>ANUSHKA</h1>
+    <div class="subtitle">Exploring Earth Through Data.</div>
+    <p>GIS • Remote Sensing • LiDAR • Drone Mapping</p>
+    <a class="btn" href="#projects">Explore My Work ↗</a>
+    <a class="btn" href="#contact">Get in Touch</a>
+  </div>
+
+  <div class="earth-container" aria-label="Animated illustration of Earth">
+    <div class="earth"></div>
+  </div>
+</header>
+
+<main>
+
+<section id="about" class="reveal">
+  <div class="section-label">01 / ABOUT</div>
+  <h2>Understanding the world through spatial intelligence.</h2>
+  <p>
+    I'm Anushka, a Geoinformatics graduate interested in
+    geographic information systems, remote sensing, spatial
+    analysis and emerging geospatial technologies.
+  </p>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="section-label">02 / EXPERTISE</div>
+  <h2>Technical Focus</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>GIS & Spatial Analysis</h3>
+      <p>ArcGIS Pro, QGIS, spatial modelling and cartography.</p>
+    </div>
+
+    <div class="card">
+      <h3>Remote Sensing</h3>
+      <p>Satellite imagery and Google Earth Engine.</p>
+    </div>
+
+    <div class="card">
+      <h3>LiDAR & 3D Mapping</h3>
+      <p>Point-cloud processing and terrain modelling.</p>
+    </div>
+
+    <div class="card">
+      <h3>Drone Technology</h3>
+      <p>Photogrammetry and drone-based mapping.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="section-label">03 / SELECTED WORK</div>
+  <h2>Projects</h2>
+  <p>My geospatial project portfolio is currently being developed.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="project-placeholder">GIS & Spatial Analysis</div>
+      <h3>GIS Projects</h3>
+      <p>Completed case studies will appear here.</p>
+    </div>
+
+    <div class="card">
+      <div class="project-placeholder">Remote Sensing</div>
+      <h3>Remote Sensing Projects</h3>
+      <p>Satellite imagery and environmental analysis projects.</p>
+    </div>
+
+    <div class="card">
+      <div class="project-placeholder">LiDAR & Drone</div>
+      <h3>3D Geospatial Projects</h3>
+      <p>Point-cloud and photogrammetry case studies.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="section-label">04 / CONTACT</div>
+  <h2>Let's Connect.</h2>
+  <p>Interested in geospatial research and internship opportunities.</p>
+
+  <a class="btn"
+     href="https://github.com/anushka-geo"
+     target="_blank"
+     rel="noopener noreferrer">
+    View GitHub ↗
+  </a>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Anushka. Geospatial Portfolio.
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const sections = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach(section => observer.observe(section));
+} else {
+  sections.forEach(section => section.classList.add("visible"));
+}
+
+const hero = document.querySelector(".hero");
+const glow = document.getElementById("glow");
+
+hero.addEventListener("pointermove", event => {
+  const rect = hero.getBoundingClientRect();
+  glow.style.left = (event.clientX - rect.left) + "px";
+  glow.style.top = (event.clientY - rect.top) + "px";
+});
+</script>
+
+</body>
+</html>
